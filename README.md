@@ -39,9 +39,17 @@ singed-zero/
 
 │   ├── firmware/
 
-│   │   ├── main.py
+│   │   ├── main.py       # menu, state machine, loop principal
+
+│   │   ├── input.py      # botoes com debounce/deteccao de borda
+
+│   │   ├── settings.py   # config persistida em config.json
+
+│   │   ├── configs.py    # tela de configuracoes
 
 │   │   ├── oled/
+
+│   │   │   └── ui.py     # desenho compartilhado (menu, listas, status)
 
 │   │   ├── wifi/
 
@@ -83,6 +91,19 @@ singed-zero/
 - Google Fast Pair advertisement para Android
 - Contadores de pacotes enviados
 - Parada via botão select
+
+### v0.6 — Refatoração e Configurações
+- `input.py`: botões com debounce por deteção de borda, sem mais `time.sleep` bloqueante espalhado pelo código
+- `oled/ui.py`: desenho de menu, listas paginadas, telas de status e loading centralizados (eliminou duplicação entre Wi-Fi e BLE)
+- `settings.py` + `configs.py`: tela de Configurações real (contraste do OLED, intervalo do beacon spam, intervalo do BLE spam), persistida em `config.json`
+- Corrigido intervalo de `gap_advertise` no BLE Spam (estava abaixo do mínimo permitido pelo BLE — provável causa do spam nunca sair no ar)
+- Item "Sub-GHz" (ainda não implementado) agora mostra "Em breve" em vez de não responder
+
+### v0.7 — Ajustes de velocidade e confiabilidade do spam
+- BLE Spam (Apple e Android): endereço BLE trocado para NRPA (aleatório não resolvível) — evita que o telefone trate os anúncios como "já visto"
+- Beacon Spam: `authmode` configurado uma única vez fora do loop; tela do OLED atualizada a cada 3 trocas de SSID em vez de a cada troca, tirando o I2C do caminho crítico
+- Intervalos padrão mais agressivos (beacon 0.5s → 0.2s, BLE spam 0.3s → 0.1s), ajustáveis em Configs
+- **Limite conhecido:** a troca de SSID via `ap.config()` obriga o ESP-IDF a reiniciar o AP internamente — isso é o teto real de velocidade do beacon spam com a API padrão do MicroPython. Multi-SSID simultâneo de verdade exige injeção de frames 802.11 crus (`esp_wifi_80211_tx`), fora do módulo `network` padrão
 
 ## Autor
 

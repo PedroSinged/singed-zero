@@ -1,20 +1,21 @@
 import ubluetooth
 import time
 
+from oled import ui
+
 # Eventos BLE
 _IRQ_SCAN_RESULT = 5
 _IRQ_SCAN_DONE = 6
 
 dispositivos = {}
 
-def executar_ble_scan(oled, btn_select):
+
+def executar_ble_scan(oled, botao_select):
     ble = ubluetooth.BLE()
     ble.active(True)
 
     # Aguarda botao ser solto antes de comecar
-    while btn_select.value() == 0:
-        time.sleep(0.05)
-    time.sleep(0.2)
+    botao_select.aguardar_solto()
 
     # Limpa dispositivos anteriores
     dispositivos.clear()
@@ -34,26 +35,22 @@ def executar_ble_scan(oled, btn_select):
     ble.gap_scan(0, 30000, 30000, False)
 
     while True:
-        if btn_select.value() == 0:
-            while btn_select.value() == 0:
-                time.sleep(0.05)
-            time.sleep(0.2)
+        if botao_select.segurando():
+            botao_select.aguardar_solto()
             break
 
         # Atualiza contagem na tela
-        oled.fill(0)
-        oled.text("BLE Scanner", 20, 0)
-        oled.hline(0, 10, 128, 1)
-        oled.text("Dispositivos:", 0, 16)
-        oled.text(str(len(dispositivos)), 100, 16)
-        oled.text("Scanneando...", 10, 32)
-        oled.text("[select] parar", 4, 54)
-        oled.show()
+        ui.desenhar_status(oled, "BLE Scanner", [
+            ("Dispositivos:", 0, 16),
+            (str(len(dispositivos)), 100, 16),
+            ("Scanneando...", 10, 32),
+        ])
         time.sleep(0.5)
 
     ble.gap_scan(None)
     ble.active(False)
     return list(dispositivos.values())
+
 
 def _extrair_nome(adv_data):
     i = 0
