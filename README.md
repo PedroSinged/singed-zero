@@ -70,7 +70,7 @@ singed-zero/
 - State machine implementada para navegação entre submenus
 
 ### v0.2 — Wi-Fi Scanner
-- Scanner de redes 2.4GHz e 5GHz
+- Scanner de redes 2.4GHz
 - Listagem com SSID e RSSI ordenados por sinal
 - Tela de detalhes por rede (canal, BSSID, segurança, faixa)
 - Paginação automática na lista de redes
