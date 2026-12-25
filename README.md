@@ -10,6 +10,8 @@
 
 O Singed Zero é um dispositivo de segurança ofensiva portátil inspirado no Flipper Zero, desenvolvido do zero com hardware acessível e documentado publicamente para fins educacionais.
 
+> ⚠️ **Uso autorizado apenas.** As funções de Beacon Spam e BLE Spam transmitem sinais que podem incomodar ou atrapalhar aparelhos e redes próximas. Use somente em ambiente controlado, com equipamentos seus ou com autorização expressa dos donos, e respeite a legislação local. O autor não se responsabiliza por uso indevido.
+
 ## Hardware
 
 | Componente | Especificação |
